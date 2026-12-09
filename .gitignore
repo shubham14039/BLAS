@@ -1,5 +1,8 @@
 # Prerequisites
+.DS_Store
 *.d
+src/ref.cpp
+.gitignore
 
 # Compiled Object files
 *.slo
@@ -23,21 +26,12 @@
 *.dll
 *.so.*
 
-
-# Fortran module files
-*.mod
-*.smod
-
 # Compiled Static libraries
 *.lai
 *.la
 *.a
 *.lib
 
-# Executables
-*.exe
-*.out
-*.app
 
 # Build directories
 build/
@@ -58,12 +52,6 @@ compile_commands.json
 *.bak
 *.swp
 
-# vcpkg
-vcpkg_installed/
-
-# debug information files
-*.dwo
-
 # test output & cache
-Testing/
+tests/
 .cache/
