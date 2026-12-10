@@ -1,4 +1,6 @@
 #ifdef TEST
+#include <utility>
+#include "include/complex.hpp"
 
 //TAG: L1: Vector Vector operations
 
@@ -25,22 +27,37 @@ float ref_dot(const float *x, const float *y, std::size_t n) noexcept {
     return sum;
 }
 
-#include <complex>
-int ref_cdotu(const float *x, const float *y, std::size_t n) noexcept {
-    //dot product without taking conjugate of vector x (idk what that means but we will figure it out)
+struct complex ref_cdotu(const struct complex *a, const struct complex *b, std::size_t n) noexcept {
+    //unconjugated dot product of vectors containing complex numbers
+    struct complex result{0, 0};
+    for (std::size_t i = 0; i < n; ++i){
+        struct complex temp = cmult(&a[i], &b[i]);
+        result.rl += temp.rl;
+        result.img += temp.img;
+    }
 
+    return result;
 }
 
-int ref_cdotc(const float *x, const float *y, std::size_t n) noexcept {
-    //dot product with taking conjugate of vector x
+struct complex ref_cdotc(const struct complex *a, struct complex *b, std::size_t n) noexcept {
+    //conjugated dot product of vectors containing complex numbers (one vector is conjugated. second parameter in this case)
+    struct complex result{0,0};
+    for (std::size_t i = 0; i < n; ++i){
+        struct complex temp = cmult(&a[i], conj(&b[i]));
+        result.rl += temp.rl;
+        result.img += temp.img;
+    }
+    return result;
 }
 
-#include <cmath>
-float ref_nrm2(const float *x, const float *y, std::size_t n) noexcept {
+float ref_nrm2(const float *x, const float *y = nullptr, std::size_t n) noexcept { //TAG: FIX: passing default argument to a parameter autoamtically assuemes passing default arguments to later parameters. Even if you havent done it or never intended it to be done. So it will throw an error. The fix is either put the default parameter at the last or use overloading
     //calculates the eucleadian norm for a vector (or just eucleadian distance between two vectors)
+    if (x == nullptr || n == 0){
+        return 0.0;
+    }
     double nm = 0;
     for (std::size_t i = 0; i < n; ++i){
-        nm += (x[i] - y[i])*(x[i] - y[i])
+        nm += (x[i] - y[i])*(x[i] - y[i]);
     }
     return std::sqrt(nm);
 }
@@ -53,7 +70,6 @@ float ref_asumc(const float *x, std::size_t n) noexcept {
     //L1 norm for complex vectors
 }
 
-#include <utility>
 void ref_swap(float *x, float *y) noexcept {
     //swap the two vectors in place
     //just swap the pointers
