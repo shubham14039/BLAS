@@ -1,7 +1,7 @@
-
 #include <print>
 #include <numbers>
 #include <cmath>
+#include "complex.hpp"
 
 namespace complex{
     struct complex{
@@ -31,7 +31,7 @@ namespace complex{
     }
 
 
-    inline float norm(const struct complex *a) noexcept {
+    inline float cmag(const struct complex *a) noexcept {
         //find a complex number's magnitude
         float sum;
         sum = (a->rl * a->rl) + (a->img * a->img);

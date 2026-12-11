@@ -1,3 +1,5 @@
+#pragma once
+
 namespace complex{
     struct complex;
     struct complex* cadd(const struct complex *a, struct complex *b) noexcept;
