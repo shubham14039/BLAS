@@ -1,3 +1,5 @@
+//niave implementation of function without SIMD
+//to test against neon kernel implementations
 #ifdef TEST
 #include <utility>
 #include "include/complex.hpp"
@@ -27,11 +29,12 @@ float ref_dot(const float *x, const float *y, std::size_t n) noexcept {
     return sum;
 }
 
-complex::complex ref_cdotu(const complex::complex *a, const complex::complex *b, std::size_t n) noexcept {
+//TAG: FIX: use pass by reference for passing vectors containing complex numbers
+complex::complex ref_cdotu(const std::vector<complex::complex>& a, const std::vector<complex::complex>& b, std::size_t n) noexcept {
     //unconjugated dot product of vectors containing complex numbers
     complex::complex result{0, 0};
     for (std::size_t i = 0; i < n; ++i){
-        complex::complex temp = complex::cmult(&a[i], &b[i]);
+        complex::complex temp = complex::cmult(a[i], b[i]); //TAG: FIX: cmult accepts reference to the complex object 
         result.rl += temp.rl;
         result.img += temp.img;
     }
@@ -39,11 +42,12 @@ complex::complex ref_cdotu(const complex::complex *a, const complex::complex *b,
     return result;
 }
 
+//TAG: FIX: use pass by reference for passing vectors containing complex numbers
 complex::complex ref_cdotc(const complex::complex *a, complex::complex *b, std::size_t n) noexcept {
     //conjugated dot product of vectors containing complex numbers (one vector is conjugated. second parameter in this case)
     complex::complex result{0,0};
     for (std::size_t i = 0; i < n; ++i){
-        complex::complex temp = complex::cmult(&a[i], complex::conj(&b[i]));
+        complex::complex temp = complex::cmult(&a[i], complex::conj(&b[i])); //TAG: FIX: both cmult and conj accept reference to the complex object
         result.rl += temp.rl;
         result.img += temp.img;
     }
@@ -100,7 +104,7 @@ float ref_asumc(const struct complex *a, std::size_t n) noexcept {
     return sum;
 }
 
-//TAG: FIX: fix it
+//TAG: FIX: fix it {What does it actually measns to find the norm betweeen two complex vectors. figure out that first}
 float ref_asumc(const struct complex *a, const struct complex *b, std::size_t n) noexcept {
     //L1 norm between two complex vectors
     float sum;
@@ -118,6 +122,7 @@ void ref_swap(float *x, float *y) noexcept {
 
 //TAG: L2: Matrix Vector operations
 
+//TAG: FIX: use pass by reference for matrices
 std::vector<float> ref_gemv(const struct matrix *a, const float *b){
     //general matrix vector multiply
     if (a->cols != b.size()){
@@ -132,7 +137,8 @@ std::vector<float> ref_gemv(const struct matrix *a, const float *b){
     return res;
 }
 
-std::vector<float> ref_gemv(const float *a, const struct matrix *b){
+//TAG: FIX: use pass by reference for matrices
+std::vector<float> ref_gevm(const float *a, const struct matrix *b){
     //general vector matrix multiply
     if (a.size() != b->rows){
         throw std::invalid_argument("Incompatible dimensions for vector * matrix");

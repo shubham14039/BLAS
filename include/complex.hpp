@@ -2,16 +2,20 @@
 
 namespace complex{
     struct complex;
-    struct complex* cadd(const struct complex *a, struct complex *b) noexcept;
 
-    struct complex cmult(const struct complex *a, const struct complex *b) noexcept;
+    //multiply two complex numbers
+    struct complex cmult(const struct complex& a, const struct complex& b) noexcept;
 
-    struct complex* conj(struct complex *a) noexcept;
+    //conjugate the complex number
+    void conj(struct complex& a) noexcept;
 
-    inline float norm(const struct complex *a) noexcept;
+    //find a complex number's magnitude
+    inline float cmag(const struct complex& a) noexcept;
 
-    inline float carg(const struct complex *a) noexcept;
+    //print the complex number 
+    void helper_cprint(const struct complex& a) noexcept;
 
-    void cprint(const struct complex *a);
+    //print the complex vector
+    void helper_cvprint(const std::vector<struct complex>& a, std::size_t n) noexcept;
 }
 
